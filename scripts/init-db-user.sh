@@ -8,7 +8,7 @@ PASSWORD='backend'
 curl -s --output /dev/null --request POST \
   --header 'Content-Type: application/json' \
   --data "{
-    \"name\": \"Neenv\",
+    \"name\": \"Lending\",
     \"email\": \"$EMAIL\",
     \"password\": \"$PASSWORD\"
   }" \

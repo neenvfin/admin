@@ -40,6 +40,6 @@ definePageMeta({
 })
 
 useHead({
-  title: 'Simple Test Page - Neenv'
+  title: 'Simple Test Page - Lending'
 })
 </script>

@@ -24,7 +24,7 @@
             </button>
             <NuxtLink to="/home" class="flex items-center">
               <span class="text-xl font-bold text-gray-900 dark:text-white">
-                Neenv
+                Lending
               </span>
             </NuxtLink>
           </div>

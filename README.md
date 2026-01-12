@@ -1,4 +1,4 @@
-# Neenv Platform
+# Lending Platform
 
 A configurable, enterprise-grade **Supply Chain Financing platform** that enables invoice-based financing and working capital loans for Anchors, Sellers, and Buyers.
 The system supports **subvention-based invoice discounting**, **term loans**, automated **interest accrual**, **collections**, and **portfolio management**.

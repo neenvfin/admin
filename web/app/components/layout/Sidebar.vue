@@ -12,7 +12,7 @@
         <LayoutDashboard class="w-5 h-5 text-white" />
       </div>
       <span class="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 to-gray-600 dark:from-white dark:to-gray-300">
-        Neenv
+        Lending
       </span>
       <button 
         class="ml-auto lg:hidden text-gray-400 hover:text-gray-600"

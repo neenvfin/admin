@@ -47,26 +47,26 @@ onMounted(async () => {
 });
 
 useHead({
-  title: 'Neenv',
+  title: 'Lending',
   meta: [
     {
       name: 'description',
-      content: 'Neenv'
+      content: 'Lending'
     }
   ]
 })
 
 useSeoMeta({
-  title: 'Neenv',
-  description: 'Neenv',
-  ogTitle: 'Neenv',
-  ogDescription: 'Neenv',
+  title: 'Lending',
+  description: 'Lending',
+  ogTitle: 'Lending',
+  ogDescription: 'Lending',
   ogImage: 'https://rhobots.ai/images/og-image.png',
   ogUrl: 'https://rhobots.ai',
   ogType: 'website',
   twitterCard: 'summary_large_image',
-  twitterTitle: 'Neenv',
-  twitterDescription: 'Neenv',
+  twitterTitle: 'Lending',
+  twitterDescription: 'Lending',
   twitterImage: 'https://rhobots.ai/images/og-image.png',
   robots: 'index, follow',
 });

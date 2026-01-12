@@ -3,7 +3,7 @@ services:
     build:
       dockerfile: ./backend/Dockerfile
       context: .
-    image: neenv-backend:latest    
+    image: lending-backend:latest    
     command: ["prod"]
     ports:
       - "${API_PORT}:8000"
@@ -19,12 +19,12 @@ services:
       DB_HOST: ${DB_HOST:-postgres}
       DB_USER: ${DB_USER:-postgres}
       DB_PASSWORD: ${DB_PASSWORD:-postgres}
-      DB_NAME: ${DB_NAME:-neenv}
+      DB_NAME: ${DB_NAME:-lending}
       AWS_S3_ENDPOINT_URL: ${AWS_S3_ENDPOINT_URL:-http://minio:9000}
       AWS_S3_PUBLIC_ENDPOINT_URL: ${AWS_S3_PUBLIC_ENDPOINT_URL:-http://localhost:9900}
       AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID:-minio}
       AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY:-miniosecret}
-      AWS_STORAGE_BUCKET_NAME: ${AWS_STORAGE_BUCKET_NAME:-neenv}
+      AWS_STORAGE_BUCKET_NAME: ${AWS_STORAGE_BUCKET_NAME:-lending}
       AWS_REGION: ${AWS_REGION:-ap-south-1}
       CELERY_RESULT_BACKEND: ${CELERY_RESULT_BACKEND:-django-db}
       CELERY_CACHE_BACKEND: ${CELERY_CACHE_BACKEND:-django-cache}
@@ -37,21 +37,21 @@ services:
       retries: 3
 
   celery:
-    image: neenv-backend:latest
+    image: lending-backend:latest
     command: ["celery"]
     environment:
       <<: *backend-env
     restart: always
 
   beat:
-    image: neenv-backend:latest
+    image: lending-backend:latest
     command: ["beat"]
     environment:
       <<: *backend-env
     restart: always
 
   web:
-    image: neenv-web:latest
+    image: lending-web:latest
     build:
       dockerfile: ./web/Dockerfile
       context: .
@@ -73,7 +73,7 @@ services:
     entrypoint: >
       /bin/sh -c "
         until (mc alias set myminio http://minio:9000 minio miniosecret 2>/dev/null) do echo '...' && sleep 1; done;
-        mc mb --ignore-existing myminio/neenv;
-        mc anonymous set download myminio/neenv;
+        mc mb --ignore-existing myminio/lending;
+        mc anonymous set download myminio/lending;
         exit 0;
       "
