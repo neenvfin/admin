@@ -100,14 +100,3 @@ services:
     depends_on:
       - backend
     restart: always
-
-  minio_init:
-    image: minio/minio
-    restart: "no"
-    entrypoint: >
-      /bin/sh -c "
-        until (mc alias set myminio http://minio:9000 minio miniosecret 2>/dev/null) do echo '...' && sleep 1; done;
-        mc mb --ignore-existing myminio/lending;
-        mc anonymous set download myminio/lending;
-        exit 0;
-      "
