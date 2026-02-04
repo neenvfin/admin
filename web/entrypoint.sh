@@ -1,7 +1,7 @@
 #!/bin/sh
 
-# Start the server in the background
-npx serve .output/public &
+# Start the Nitro server
+node .output/server/index.mjs &
 
 # Get the process ID of the server
 SERVER_PID=$!
