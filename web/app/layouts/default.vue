@@ -6,7 +6,7 @@
       @update:is-sidebar-open="isSidebarOpen = $event" />
 
     <!-- Main Content -->
-    <main class="pt-12 md:pl-12" :class="{ 'lg:pl-64': isSidebarOpen }">
+    <main class="pt-16 md:pl-12" :class="{ 'lg:pl-64': isSidebarOpen }">
       <div v-if="isSidebarOpen && isMobile" class="fixed z-10 inset-0 bg-black/25"></div>
       <!-- App Bar -->
       <div
@@ -15,7 +15,7 @@
           'w-[calc(100vw-16rem)]': isSidebarOpen,
           'w-full': !isSidebarOpen
         }">
-        <div class="flex items-center justify-between h-12 px-4">
+        <div class="flex items-center justify-between h-16 px-4">
           <div class="flex items-center gap-3">
             <button v-show="!isSidebarOpen"
               class="p-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"

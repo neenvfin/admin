@@ -5,7 +5,7 @@
         <div class="flex items-center justify-between gap-8">
           <NuxtLink to="/" class="flex items-center">
             <img
-                :src="isDark ? '/images/icon-dark.svg' : '/images/icon-light.svg'"
+                :src="isDark ? String(config.public.iconDark) : String(config.public.iconLight)"
                 alt="Logo"
                 class="h-8"
             />
@@ -43,6 +43,7 @@ import { ref, onMounted } from 'vue'
 import { Sun, Moon } from 'lucide-vue-next'
 import {storeToRefs} from "pinia";
 
+const config = useRuntimeConfig()
 const isDark = ref(false)
 
 onMounted(() => {

@@ -27,12 +27,9 @@
     <div class="relative z-20 w-full max-w-lg mx-auto px-6 py-6">
       <!-- Logo/Brand Section -->
       <div class="text-center mb-8">
-        <div
-          class="inline-flex items-center justify-center w-20 h-20 bg-white/10 backdrop-blur-md rounded-3xl mb-6 border border-white/20 shadow-2xl">
-          <NuxtLink to="/home" class="flex items-center">
-            <img src="/images/icon-dark.svg" alt="Logo" class="h-12" />
-          </NuxtLink>
-        </div>
+        <NuxtLink to="/home" class="inline-block mb-6">
+          <img :src="isDark ? String(config.public.logoDark) : String(config.public.logoLight)" alt="Logo" class="h-12 max-w-64" />
+        </NuxtLink>
         <h1 class="text-5xl font-bold text-white mb-3 tracking-tight">
           Welcome Back
         </h1>
@@ -65,6 +62,7 @@
 import { Moon, Sun } from 'lucide-vue-next'
 import { storeToRefs } from "pinia"
 
+const config = useRuntimeConfig()
 const userStore = useUserStore()
 const { isLoggedIn } = storeToRefs(userStore)
 

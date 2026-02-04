@@ -96,6 +96,11 @@ services:
         - NUXT_PUBLIC_API_SCHEME=${NUXT_PUBLIC_API_SCHEME:-http}
         - NUXT_PUBLIC_API_BASE_URL=${NUXT_PUBLIC_API_BASE_URL:-localhost:8000}
         - NUXT_PUBLIC_ENABLED_SOCIAL_PROVIDERS=${NUXT_PUBLIC_ENABLED_SOCIAL_PROVIDERS:-}
+        - NUXT_PUBLIC_ICON_LIGHT=${NUXT_PUBLIC_ICON_LIGHT:-/images/icon-light.svg}
+        - NUXT_PUBLIC_ICON_DARK=${NUXT_PUBLIC_ICON_DARK:-/images/icon-dark.svg}
+        - NUXT_PUBLIC_LOGO_LIGHT=${NUXT_PUBLIC_LOGO_LIGHT:-/images/logo-light.svg}
+        - NUXT_PUBLIC_LOGO_DARK=${NUXT_PUBLIC_LOGO_DARK:-/images/logo-dark.svg}
+        - NUXT_PUBLIC_FAVICON=${NUXT_PUBLIC_FAVICON:-/favicon.ico}
     ports:
       - "${APP_PORT}:3000"
     depends_on:

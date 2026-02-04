@@ -8,11 +8,9 @@
   >
     <!-- Logo -->
     <div class="flex items-center gap-3 h-16 px-6 border-b border-gray-100 dark:border-gray-800">
-      <div class="w-8 h-8 rounded-lg bg-primary-600 flex items-center justify-center">
-        <LayoutDashboard class="w-5 h-5 text-white" />
-      </div>
+      <img :src="isDark ? config.public.iconDark : config.public.iconLight" alt="Logo" class="w-8 h-8" />
       <span class="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 to-gray-600 dark:from-white dark:to-gray-300">
-        Lending
+        FinOS
       </span>
       <button 
         class="ml-auto lg:hidden text-gray-400 hover:text-gray-600"
@@ -132,6 +130,8 @@ defineEmits<{
   (e: 'update:isSidebarOpen', value: boolean): void;
   (e: 'update:isDark', value: boolean): void;
 }>();
+
+const config = useRuntimeConfig();
 </script>
 
 <style scoped>

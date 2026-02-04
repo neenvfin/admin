@@ -46,8 +46,17 @@ onMounted(async () => {
   isLoading.value = false
 });
 
+const config = useRuntimeConfig()
+
 useHead({
   title: 'Lending',
+  link: [
+    {
+      rel: 'icon',
+      type: 'image/x-icon',
+      href: config.public.favicon as string
+    }
+  ],
   meta: [
     {
       name: 'description',

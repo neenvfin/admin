@@ -46,7 +46,7 @@
       <div class="mt-8 text-center">
         <NuxtLink to="/" class="inline-block">
           <img
-              :src="isDark ? '/images/icon-dark.svg' : '/images/icon-light.svg'"
+              :src="isDark ? String(config.public.iconDark) : String(config.public.iconLight)"
               alt="Logo"
               class="h-8 mx-auto"
           />
@@ -68,6 +68,7 @@ const props = defineProps({
   error: Object
 });
 
+const config = useRuntimeConfig()
 const isDark = ref(false);
 
 onMounted(() => {
