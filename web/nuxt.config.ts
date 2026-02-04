@@ -27,6 +27,7 @@ export default defineNuxtConfig({
       apiScheme: process.env.NUXT_PUBLIC_API_SCHEME,
       apiBaseUrl: process.env.NUXT_PUBLIC_API_BASE_URL,
       authBaseUrl: process.env.NUXT_PUBLIC_AUTH_BASE_URL,
+      enabledSocialProviders: process.env.NUXT_PUBLIC_ENABLED_SOCIAL_PROVIDERS || '',
     },
   }
 })

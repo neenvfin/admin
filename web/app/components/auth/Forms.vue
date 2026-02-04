@@ -125,20 +125,22 @@
         {{ isLoading ? 'Signing In...' : 'Sign In' }}
       </button>
 
-      <!-- Social Login Divider -->
-      <div class="relative my-8">
-        <div class="absolute inset-0 flex items-center">
-          <div class="w-full border-t border-white/20"></div>
+      <!-- Social Login Divider (only if providers enabled) -->
+      <template v-if="hasSocialProviders">
+        <div class="relative my-8">
+          <div class="absolute inset-0 flex items-center">
+            <div class="w-full border-t border-white/20"></div>
+          </div>
+          <div class="relative flex justify-center text-sm">
+            <span class="px-4 bg-white/5 backdrop-blur-sm text-white/70 rounded-full">Or continue with</span>
+          </div>
         </div>
-        <div class="relative flex justify-center text-sm">
-          <span class="px-4 bg-white/5 backdrop-blur-sm text-white/70 rounded-full">Or continue with</span>
-        </div>
-      </div>
 
-      <!-- Social Login Buttons -->
-      <div class="grid grid-cols-1 gap-3">
-        <AuthSocial/>
-      </div>
+        <!-- Social Login Buttons -->
+        <div class="grid grid-cols-1 gap-3">
+          <AuthSocial/>
+        </div>
+      </template>
     </form>
 
     <!-- Sign Up Form -->
@@ -259,20 +261,22 @@
         {{ isLoading ? 'Creating Account...' : 'Create Account' }}
       </button>
 
-      <!-- Social Login Divider -->
-      <div class="relative my-8">
-        <div class="absolute inset-0 flex items-center">
-          <div class="w-full border-t border-white/20"></div>
+      <!-- Social Login Divider (only if providers enabled) -->
+      <template v-if="hasSocialProviders">
+        <div class="relative my-8">
+          <div class="absolute inset-0 flex items-center">
+            <div class="w-full border-t border-white/20"></div>
+          </div>
+          <div class="relative flex justify-center text-sm">
+            <span class="px-4 bg-white/5 backdrop-blur-sm text-white/70 rounded-full">Or continue with</span>
+          </div>
         </div>
-        <div class="relative flex justify-center text-sm">
-          <span class="px-4 bg-white/5 backdrop-blur-sm text-white/70 rounded-full">Or continue with</span>
-        </div>
-      </div>
 
-      <!-- Social Login Buttons -->
-      <div class="grid grid-cols-1 gap-3">
-        <AuthSocial/>
-      </div>
+        <!-- Social Login Buttons -->
+        <div class="grid grid-cols-1 gap-3">
+          <AuthSocial/>
+        </div>
+      </template>
 
       <!-- Terms Agreement -->
       <p class="text-xs text-center text-white/60 leading-relaxed">
@@ -476,6 +480,9 @@ onMounted(() => {
 
 // Auth client
 const {signIn, signUp} = useAuthClient()
+
+// Social providers
+const { hasSocialProviders } = useSocialProviders()
 
 // Handle sign in
 const handleSignIn = async () => {

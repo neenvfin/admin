@@ -1,39 +1,25 @@
 <template>
-  <div class="space-y-4">
+  <div v-if="enabledProviders.length > 0" class="space-y-4">
     <button
-        @click="socialSignIn('google')"
-        class="w-full flex items-center justify-center gap-3 px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
-    >
-      <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google" class="h-5 w-5"/>
-      Continue with Google
-    </button>
-
-    <button
+        v-for="provider in enabledProviders"
+        :key="provider"
         type="button"
+        @click="socialSignIn(provider)"
         class="w-full flex items-center justify-center gap-3 px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
-        @click="socialSignIn('github')"
     >
-      <img src="https://www.svgrepo.com/show/475654/github-color.svg" alt="Github" class="h-5 w-5"/>
-      Continue with GitHub
-    </button>
-
-    <button
-        type="button"
-        class="w-full flex items-center justify-center gap-3 px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
-        @click="socialSignIn('microsoft')"
-    >
-      <img src="https://www.svgrepo.com/show/448239/microsoft.svg" alt="Microsoft" class="h-5 w-5"/>
-      Continue with Microsoft
+      <img :src="providerConfig[provider].icon" :alt="providerConfig[provider].alt" class="h-5 w-5"/>
+      {{ providerConfig[provider].label }}
     </button>
   </div>
 </template>
 
 <script setup lang="ts">
+import type { SocialProvider } from '~/composables/useSocialProviders'
 
-const {signIn} = useAuthClient()
+const { signIn } = useAuthClient()
+const { enabledProviders, providerConfig } = useSocialProviders()
 
-// Handle social sign in
-const socialSignIn = async (provider: 'google' | 'github' | 'microsoft') => {
+const socialSignIn = async (provider: SocialProvider) => {
   try {
     const config = useRuntimeConfig()
 
