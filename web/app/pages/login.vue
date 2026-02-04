@@ -1,15 +1,7 @@
 <template>
   <div class="min-h-screen relative overflow-hidden flex items-center justify-center">
-    <!-- Video Background -->
-    <video ref="videoRef" class="absolute inset-0 w-full h-full object-cover" autoplay muted loop playsinline
-      :class="{ 'opacity-0': !videoLoaded }" @loadeddata="onVideoLoaded" @error="onVideoError">
-      <source src="https://videos.pexels.com/video-files/8084496/8084496-uhd_2560_1440_25fps.mp4" type="video/mp4">
-      Your browser does not support the video tag.
-    </video>
-
-    <!-- Fallback Background -->
-    <div class="absolute inset-0 bg-gradient-to-br from-blue-600 via-purple-700 to-indigo-800"
-      :class="{ 'opacity-0': videoLoaded, 'opacity-100': !videoLoaded }"></div>
+    <!-- Gradient Background -->
+    <div class="absolute inset-0 bg-gradient-to-br from-primary-400 via-primary-600 to-primary-800"></div>
 
     <!-- Dark Overlay for Better Contrast -->
     <div class="absolute inset-0 bg-black/40 dark:bg-black/60"></div>
@@ -66,53 +58,22 @@
       </div>
     </div>
 
-    <!-- Video Controls (Optional) -->
-    <button @click="toggleVideo"
-      class="absolute bottom-6 right-6 z-30 p-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white hover:bg-white/20 transition-all duration-300"
-      title="Toggle video playback">
-      <Pause v-if="isVideoPlaying" class="h-4 w-4" />
-      <Play v-else class="h-4 w-4" />
-    </button>
   </div>
 </template>
 
 <script setup lang="ts">
-import { Moon, Pause, Play, Sun } from 'lucide-vue-next'
+import { Moon, Sun } from 'lucide-vue-next'
 import { storeToRefs } from "pinia"
 
 const userStore = useUserStore()
 const { isLoggedIn } = storeToRefs(userStore)
 
 const isDark = ref(false)
-const videoRef = ref<HTMLVideoElement>()
-const videoLoaded = ref(false)
-const isVideoPlaying = ref(true)
 
 // Page meta
 definePageMeta({
   layout: false // Use no layout for login page
 })
-
-// Video functions
-const onVideoLoaded = () => {
-  videoLoaded.value = true
-}
-
-const onVideoError = () => {
-  videoLoaded.value = false
-  console.warn('Video failed to load, using fallback background')
-}
-
-const toggleVideo = () => {
-  if (videoRef.value) {
-    if (isVideoPlaying.value) {
-      videoRef.value.pause()
-    } else {
-      videoRef.value.play()
-    }
-    isVideoPlaying.value = !isVideoPlaying.value
-  }
-}
 
 // Theme toggle function
 const toggleTheme = () => {
@@ -169,11 +130,6 @@ onMounted(() => {
 .backdrop-blur-2xl {
   backdrop-filter: blur(40px);
   -webkit-backdrop-filter: blur(40px);
-}
-
-/* Video background styling */
-video {
-  transition: opacity 0.5s ease-in-out;
 }
 
 /* Animated particles */
@@ -317,10 +273,6 @@ button:hover {
 /* Performance optimizations */
 .particle {
   will-change: transform, opacity;
-}
-
-video {
-  will-change: opacity;
 }
 
 /* Accessibility improvements */

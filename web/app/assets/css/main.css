@@ -1,6 +1,21 @@
 @import "tailwindcss";
 @import "@nuxt/ui";
 
+@theme {
+  /* Primary Colors - Teal */
+  --color-primary-50: #e6f4f9;
+  --color-primary-100: #cce9f3;
+  --color-primary-200: #99d3e7;
+  --color-primary-300: #66bddb;
+  --color-primary-400: #5BB5DC;
+  --color-primary-500: #3A9BC9;
+  --color-primary-600: #2778A5;
+  --color-primary-700: #1D5A7D;
+  --color-primary-800: #144056;
+  --color-primary-900: #0a2630;
+  --color-primary-950: #051318;
+}
+
 @layer base {
   input[type="text"],
   input[type="email"],
@@ -9,10 +24,10 @@
   input[type="search"],
   input[type="tel"],
   input[type="url"] {
-    @apply border border-gray-300 px-3 py-2 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent;
+    @apply border border-gray-300 px-3 py-2 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent;
   }
-  
+
   textarea {
-    @apply border border-gray-300 px-3 py-2 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent;
+    @apply border border-gray-300 px-3 py-2 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent;
   }
 }

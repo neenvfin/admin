@@ -102,11 +102,7 @@
       <div class="flex-1"></div>
 
       <!-- Bottom Actions -->
-      <div class="pt-4 border-t border-gray-100 dark:border-gray-800 space-y-4">
-        <div class="flex items-center gap-3 px-3">
-          <ThemeToggle :is-dark="isDark" @toggle="$emit('update:isDark', $event)" />
-        </div>
-        
+      <div class="pt-4 border-t border-gray-100 dark:border-gray-800 space-y-4">        
         <ProfileMenu />
       </div>
 
@@ -125,7 +121,6 @@ import {
   PieChart,
   X 
 } from 'lucide-vue-next';
-import ThemeToggle from './ThemeToggle.vue';
 import ProfileMenu from './ProfileMenu.vue';
 
 defineProps<{
